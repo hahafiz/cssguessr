@@ -2,8 +2,8 @@ import type { RoundProgressProps } from "@cssguessr/shared-types";
 
 export default function RoundProgress({ current, total }: RoundProgressProps) {
   return (
-    <p className="text-xl text-white">
-      Round {current} / {total}
+    <p className="text-md text-white font-mono">
+      ROUND {current} / {total}
     </p>
   );
 }

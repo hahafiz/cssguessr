@@ -9,6 +9,7 @@ import GuessRound from "../ui/game-display/GuessRound";
 import RoundProgress from "../ui/game-display/RoundProgress";
 import PhaseRevealed from "../ui/game-display/PhaseRevealed";
 import RoomError from "../RoomError";
+import RoundHeader from "../ui/layout/RoundHeader";
 
 export default function SoloGameplay() {
   const [room, setRoom] = useState<Room | null>(null);
@@ -74,10 +75,10 @@ export default function SoloGameplay() {
   }
 
   return (
-    <div className="flex flex-col gap-8 items-center justify-center">
-      <RoundProgress
-        current={currentRound}
-        total={room.color_sequence.length}
+    <div className="flex flex-col gap-8 items-center justify-center w-full p-4">
+      <RoundHeader
+        currentRound={currentRound}
+        totalRound={room.color_sequence.length}
       />
       {phase === "guessing" ? (
         <GuessRound

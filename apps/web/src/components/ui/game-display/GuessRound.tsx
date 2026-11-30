@@ -57,12 +57,10 @@ export default function GuessRound({
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <RoundProgress current={currentRound} total={SEQUENCE_LENGTH} />
       <div className="flex justify-between">
         {remainder !== 0 && (
           <Countdown duration={ROUND_DURATION_MS} remainder={remainder} />
         )}
-        {/* TODO: ADD CURRENT TOTAL POINT */}
       </div>
       <div className="flex flex-col gap-4 justify-center items-center">
         <ColorSwatch color={backgroundColor} />

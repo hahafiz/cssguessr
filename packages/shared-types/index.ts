@@ -1,7 +1,7 @@
 export const SEQUENCE_LENGTH = 10;
 export const ROUND_SCORE = 1000;
-export const ROUND_DURATION_MS = 11000; // 11000
-export const REVEAL_DURATION_MS = 6000; // 6000
+export const ROUND_DURATION_MS = 10000; // 11000
+export const REVEAL_DURATION_MS = 5000; // 6000
 export const SUBMIT_GRACE_MS = 3000;
 export const HEX_SYMBOLS = "0123456789abcdef".split("");
 export const LUMINANCE_THRESHOLD = 0.179;
@@ -186,3 +186,9 @@ export type HexDigitProps = {
   char: string; // one hex character, "0" to "f"
   position: number; // 0 to 5, used only for the stagger
 };
+
+export interface RoundHeaderProps {
+  currentRound: number;
+  totalRound: number;
+  remainder?: number;
+}
