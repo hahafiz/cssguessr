@@ -5,9 +5,9 @@ import { Button } from "../ui/button/Button";
 import GameOver from "./GameOver";
 import { useParams } from "react-router";
 import { getStoredPlayerId } from "../../api/playerId";
-import GuessRound from "../GuessRound";
-import RoundProgress from "../RoundProgress";
-import PhaseRevealed from "../PhaseRevealed";
+import GuessRound from "../ui/game-display/GuessRound";
+import RoundProgress from "../ui/game-display/RoundProgress";
+import PhaseRevealed from "../ui/game-display/PhaseRevealed";
 import RoomError from "../RoomError";
 
 export default function SoloGameplay() {

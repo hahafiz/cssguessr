@@ -3,8 +3,8 @@ import {
   RGB_CHANNELS,
   type RGBColor,
 } from "@cssguessr/shared-types";
-import { ColorSwatch } from "../ColorSwatch";
-import { GuessInput } from "../GuessInput";
+import { ColorSwatch } from "../ui/game-display/ColorSwatch";
+import { GuessInput } from "../ui/game-display/GuessInput";
 import { Button } from "../ui/button/Button";
 import { useState } from "react";
 import { useNavigate } from "react-router";

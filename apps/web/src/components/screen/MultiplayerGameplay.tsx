@@ -11,9 +11,9 @@ import {
 import GameOver from "./GameOver";
 import { useNavigate, useParams } from "react-router";
 import { getStoredPlayerId, getStoredPublicId } from "../../api/playerId";
-import GuessRound from "../GuessRound";
-import RoundProgress from "../RoundProgress";
-import PhaseRevealed from "../PhaseRevealed";
+import GuessRound from "../ui/game-display/GuessRound";
+import RoundProgress from "../ui/game-display/RoundProgress";
+import PhaseRevealed from "../ui/game-display/PhaseRevealed";
 import ResultsList from "../ResultsList";
 import { Button } from "../ui/button/Button";
 import RoomError from "../RoomError";

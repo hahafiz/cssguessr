@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ColorSwatch } from "./ColorSwatch";
 import { GuessInput } from "./GuessInput";
-import { Button } from "./ui/button/Button";
+import { Button } from "../button/Button";
 import {
   RGB_CHANNELS,
   ROUND_DURATION_MS,
@@ -9,7 +9,7 @@ import {
   type GuessRoundProps,
   type RGBColor,
 } from "@cssguessr/shared-types";
-import { submitScore } from "../api/rooms";
+import { submitScore } from "../../../api/rooms";
 import Countdown from "./Countdown";
 import RoundProgress from "./RoundProgress";
 
