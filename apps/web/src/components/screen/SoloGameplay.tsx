@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
-import { getRoom } from "../../api/rooms";
+import { getPlayerTotal, getRoom } from "../../api/rooms";
 import { type RGBColor, type Phase, type Room } from "@cssguessr/shared-types";
 import { Button } from "../ui/button/Button";
 import GameOver from "./GameOver";
 import { useParams } from "react-router";
-import { getStoredPlayerId } from "../../api/playerId";
+import { getStoredPlayerId, getStoredPublicId } from "../../api/playerId";
 import GuessRound from "../ui/game-display/GuessRound";
-import RoundProgress from "../ui/game-display/RoundProgress";
 import PhaseRevealed from "../ui/game-display/PhaseRevealed";
 import RoomError from "../RoomError";
 import RoundHeader from "../ui/layout/RoundHeader";
@@ -19,9 +18,11 @@ export default function SoloGameplay() {
   const [phase, setPhase] = useState<Phase>("guessing");
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [totalScore, setTotalScore] = useState<number | null>(null);
 
   const { roomId } = useParams();
   const playerId = roomId ? getStoredPlayerId(roomId) : null;
+  const myPublicId = roomId ? getStoredPublicId(roomId) : null;
 
   useEffect(() => {
     if (!roomId) return;
@@ -42,6 +43,34 @@ export default function SoloGameplay() {
       cancelled = true;
     };
   }, [roomId]);
+
+  // fetch getplayertotal score initial load, refresh
+  useEffect(() => {
+    if (!roomId || !myPublicId) return;
+    let cancelled = false;
+
+    getPlayerTotal(roomId, myPublicId)
+      .then(({ total_score }) => {
+        if (!cancelled) setTotalScore(total_score);
+      })
+      .catch((err) => console.error("Failed to fetch total score: ", err));
+
+    return () => {
+      cancelled = true;
+    };
+  }, [roomId, myPublicId]);
+
+  // get playertotalscore after each submit
+  const refreshTotal = async () => {
+    if (!roomId || !myPublicId) return;
+
+    try {
+      const { total_score } = await getPlayerTotal(roomId, myPublicId);
+      setTotalScore(total_score);
+    } catch (err) {
+      console.error("Failed to fetch total score: ", err);
+    }
+  };
 
   if (loadError) {
     return <RoomError message={loadError} />;
@@ -79,6 +108,8 @@ export default function SoloGameplay() {
       <RoundHeader
         currentRound={currentRound}
         totalRound={room.color_sequence.length}
+        phase={phase}
+        points={totalScore}
       />
       {phase === "guessing" ? (
         <GuessRound
@@ -92,6 +123,7 @@ export default function SoloGameplay() {
             setPhase("revealed");
             setRgbGuess(guess);
             setSubmitted(true);
+            refreshTotal();
           }}
         />
       ) : (

@@ -3,12 +3,15 @@ import { Timer } from "lucide-react";
 
 export default function Countdown({ duration, remainder }: CountdownProps) {
   if (remainder === undefined) return null;
-  const getSecondsLeft = (d: number) => Math.floor((d - remainder) / 1000);
+  const msLeft = Math.max(0, duration - remainder);
+  const secondsLeft = (Math.floor(msLeft / 100) / 10).toFixed(1);
 
   return (
     <div className="flex items-center gap-1 bg-neutral-950 p-2 rounded-full text-danger">
       <Timer size={16} />
-      <p className="font-mono text-md">{getSecondsLeft(duration)}s</p>;
+      <p className=" min-w-[4ch] text-right font-mono tabular-nums text-md">
+        {secondsLeft}s
+      </p>
     </div>
   );
 }

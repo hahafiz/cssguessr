@@ -157,7 +157,6 @@ export interface GuessRoundProps {
   currentRound: number;
   alreadySubmitted: boolean;
   forceSubmit?: boolean;
-  remainder?: number;
   onSubmitted: (score: number, guess: RGBColor) => void;
 }
 
@@ -191,6 +190,7 @@ export interface RoundHeaderProps {
   currentRound: number;
   totalRound: number;
   remainder?: number;
+  phase: Phase;
   points?: number | null;
 }
 

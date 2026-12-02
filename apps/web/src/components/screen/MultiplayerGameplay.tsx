@@ -53,11 +53,11 @@ export default function MultiplayerGameplay() {
     };
   }, [roomId]);
 
-  // tick every second
+  // tick every 100ms
   useEffect(() => {
     const interval = setInterval(() => {
       setNow(Date.now());
-    }, 1000);
+    }, 100);
     return () => clearInterval(interval);
   }, []);
 
@@ -71,7 +71,6 @@ export default function MultiplayerGameplay() {
   let currentRound = 1;
   let elapsed: number;
   let remainder: number | undefined;
-  let roundCountdown: number | undefined;
   let forceSubmit: boolean = false;
 
   if (startedAt !== null) {
@@ -79,8 +78,7 @@ export default function MultiplayerGameplay() {
     remainder = elapsed % totalRoundDuration;
     phase = remainder < ROUND_DURATION_MS ? "guessing" : "revealed";
     currentRound = Math.floor(elapsed / totalRoundDuration) + 1;
-    roundCountdown = Math.floor((ROUND_DURATION_MS - 500 - remainder) / 1000);
-    forceSubmit = roundCountdown <= 0;
+    forceSubmit = ROUND_DURATION_MS - remainder <= 100;
   }
 
   // reset to guessing after revealed
@@ -190,6 +188,7 @@ export default function MultiplayerGameplay() {
         currentRound={currentRound}
         totalRound={room.color_sequence.length}
         remainder={remainder}
+        phase={phase}
         points={totalScore}
       />
 
@@ -201,7 +200,6 @@ export default function MultiplayerGameplay() {
           currentRound={currentRound}
           alreadySubmitted={submitted}
           forceSubmit={forceSubmit}
-          remainder={remainder}
           onSubmitted={(newScore, guess) => {
             setScore(newScore);
             setRgbGuess(guess);

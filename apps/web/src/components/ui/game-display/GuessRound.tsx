@@ -4,14 +4,10 @@ import { GuessInput } from "./GuessInput";
 import { Button } from "../button/Button";
 import {
   RGB_CHANNELS,
-  ROUND_DURATION_MS,
-  SEQUENCE_LENGTH,
   type GuessRoundProps,
   type RGBColor,
 } from "@cssguessr/shared-types";
 import { submitScore } from "../../../api/rooms";
-import Countdown from "./Countdown";
-import RoundProgress from "./RoundProgress";
 
 export default function GuessRound({
   backgroundColor,
@@ -20,7 +16,6 @@ export default function GuessRound({
   currentRound,
   alreadySubmitted,
   forceSubmit = false,
-  remainder = 0,
   onSubmitted,
 }: GuessRoundProps) {
   const [rgbGuess, setRgbGuess] = useState<RGBColor>([0, 0, 0]);
@@ -57,11 +52,7 @@ export default function GuessRound({
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex justify-between">
-        {remainder !== 0 && (
-          <Countdown duration={ROUND_DURATION_MS} remainder={remainder} />
-        )}
-      </div>
+      <div className="flex justify-between"></div>
       <div className="flex flex-col gap-4 justify-center items-center">
         <ColorSwatch color={backgroundColor} />
         <div className="flex flex-col gap-8 justify-center rounded-lg">

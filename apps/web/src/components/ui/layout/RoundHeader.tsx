@@ -1,4 +1,5 @@
 import {
+  REVEAL_DURATION_MS,
   ROUND_DURATION_MS,
   type RoundHeaderProps,
 } from "@cssguessr/shared-types";
@@ -9,8 +10,15 @@ export default function RoundHeader({
   currentRound,
   totalRound,
   remainder,
+  phase,
   points,
 }: RoundHeaderProps) {
+  // countdown ends when current phase ends
+  const phaseEnd =
+    phase === "guessing"
+      ? ROUND_DURATION_MS
+      : ROUND_DURATION_MS + REVEAL_DURATION_MS;
+
   return (
     <div className="flex justify-between items-center w-full bg-neutral-900 p-2 rounded-md">
       <div className="font-semibold flex-1">
@@ -19,7 +27,7 @@ export default function RoundHeader({
       </div>
       <div>
         {remainder !== undefined && (
-          <Countdown duration={ROUND_DURATION_MS} remainder={remainder} />
+          <Countdown duration={phaseEnd} remainder={remainder} />
         )}
       </div>
       <div className="font-semibold flex-1">
