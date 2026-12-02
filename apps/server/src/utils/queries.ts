@@ -73,3 +73,12 @@ export const playerCountQuery = db.prepare(
 export const expireRoom = db.prepare(
   "UPDATE rooms SET status = 'expired' WHERE id = ? AND status != 'expired'",
 );
+
+export const getPlayerTotal = db.prepare(
+  `SELECT COALESCE(SUM(s.score), 0) AS total_score
+  FROM players p
+  LEFT JOIN scores s
+    ON s.room_id = p.room_id AND s.player_id = p.player_id
+  WHERE p.room_id = ? AND p.public_id = ?
+  GROUP BY p.id`,
+);

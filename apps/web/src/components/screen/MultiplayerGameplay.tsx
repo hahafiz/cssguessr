@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { getRoom, getRoundResults } from "../../api/rooms";
+import { getPlayerTotal, getRoom, getRoundResults } from "../../api/rooms";
 import {
   type RGBColor,
   type Phase,
@@ -12,7 +12,6 @@ import GameOver from "./GameOver";
 import { useNavigate, useParams } from "react-router";
 import { getStoredPlayerId, getStoredPublicId } from "../../api/playerId";
 import GuessRound from "../ui/game-display/GuessRound";
-import RoundProgress from "../ui/game-display/RoundProgress";
 import PhaseRevealed from "../ui/game-display/PhaseRevealed";
 import ResultsList from "../ResultsList";
 import { Button } from "../ui/button/Button";
@@ -27,6 +26,7 @@ export default function MultiplayerGameplay() {
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [roundResults, setRoundResults] = useState<GetRoundResult | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [totalScore, setTotalScore] = useState<number | null>(null);
 
   const { roomId } = useParams();
   const playerId = roomId ? getStoredPlayerId(roomId) : null;
@@ -121,6 +121,34 @@ export default function MultiplayerGameplay() {
     };
   }, [phase, roomId, currentRound]);
 
+  // fetch getplayertotal score initial load, refresh
+  useEffect(() => {
+    if (!roomId || !myPublicId) return;
+    let cancelled = false;
+
+    getPlayerTotal(roomId, myPublicId)
+      .then(({ total_score }) => {
+        if (!cancelled) setTotalScore(total_score);
+      })
+      .catch((err) => console.error("Failed to fetch total score: ", err));
+
+    return () => {
+      cancelled = true;
+    };
+  }, [roomId, myPublicId]);
+
+  // get playertotalscore after each submit
+  const refreshTotal = async () => {
+    if (!roomId || !myPublicId) return;
+
+    try {
+      const { total_score } = await getPlayerTotal(roomId, myPublicId);
+      setTotalScore(total_score);
+    } catch (err) {
+      console.error("Failed to fetch total score: ", err);
+    }
+  };
+
   if (loadError) {
     return <RoomError message={loadError} />;
   }
@@ -162,6 +190,7 @@ export default function MultiplayerGameplay() {
         currentRound={currentRound}
         totalRound={room.color_sequence.length}
         remainder={remainder}
+        points={totalScore}
       />
 
       {phase === "guessing" ? (
@@ -177,6 +206,7 @@ export default function MultiplayerGameplay() {
             setScore(newScore);
             setRgbGuess(guess);
             setSubmitted(true);
+            refreshTotal();
           }}
         />
       ) : (

@@ -20,6 +20,7 @@ import {
   getExistingScore,
   getPlayerRow,
   expireRoom,
+  getPlayerTotal,
 } from "../utils/queries.ts";
 import { calculateScore, hslToRgb } from "../utils/colors.ts";
 
@@ -213,6 +214,35 @@ router.get(
       return;
     }
     res.json({ status: "complete", scores: allPlayerScore });
+  },
+);
+
+// GET /room/:id/players/:publicId/total - running total for one player
+router.get(
+  "/:id/players/:publicId/total",
+  async (req: Request, res: Response): Promise<void> => {
+    const { id: room_id, publicId } = req.params;
+
+    if (typeof room_id !== "string" || typeof publicId !== "string") {
+      res.status(400).json({ error: "Invalid id" });
+      return;
+    }
+
+    try {
+      const row = getPlayerTotal.get(room_id, publicId) as
+        | { total_score: number }
+        | undefined;
+
+      if (!row) {
+        res.status(404).json({ error: "Player not found in this room" });
+        return;
+      }
+
+      res.json({ total_score: row.total_score });
+    } catch (err) {
+      console.error("Error fetching player total: ", err);
+      res.status(500).json({ error: "Internal server error" });
+    }
   },
 );
 

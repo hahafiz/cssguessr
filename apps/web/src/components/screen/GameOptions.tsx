@@ -56,7 +56,7 @@ export default function GameOptions() {
   };
 
   return (
-    <div className="flex flex-col gap-4 p-8 w-screen">
+    <div className="flex flex-col gap-4 p-4 w-screen">
       <div className="flex flex-col gap-2">
         <p className="text-white font-mono text-xs">color_mode:</p>
         <div className="flex gap-2">

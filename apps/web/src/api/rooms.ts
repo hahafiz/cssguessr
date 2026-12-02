@@ -3,6 +3,7 @@ import type {
   GetResultsResponse,
   GetRoundResult,
   PlayerListItem,
+  PlayerTotal,
   RenamePlayer,
   RGBColor,
   Room,
@@ -163,6 +164,22 @@ export async function renamePlayer(
   if (!res.ok) {
     const errorBody = await res.json().catch(() => null);
     throw new Error(errorBody?.error ?? "Failed to rename player");
+  }
+
+  return res.json();
+}
+
+export async function getPlayerTotal(
+  roomId: string,
+  publicId: string,
+): Promise<PlayerTotal> {
+  const res = await fetch(
+    `${API_URL}/room/${roomId}/players/${publicId}/total`,
+  );
+
+  if (!res.ok) {
+    const errorBody = await res.json().catch(() => null);
+    throw new Error(errorBody?.error ?? "Failed to fetch total score");
   }
 
   return res.json();

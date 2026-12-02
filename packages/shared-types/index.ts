@@ -191,4 +191,9 @@ export interface RoundHeaderProps {
   currentRound: number;
   totalRound: number;
   remainder?: number;
+  points?: number | null;
+}
+
+export interface PlayerTotal {
+  total_score: number;
 }
