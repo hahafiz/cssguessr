@@ -1,16 +1,10 @@
-import {
-  REVEAL_DURATION_MS,
-  ROUND_DURATION_MS,
-  type PhaseRevealedProps,
-} from "@cssguessr/shared-types";
+import { type PhaseRevealedProps } from "@cssguessr/shared-types";
 import { ColorSwatch } from "./ColorSwatch";
 
 export default function PhaseRevealed({
   backgroundColor,
   userGuess,
 }: PhaseRevealedProps) {
-  const totalRoundDuration = ROUND_DURATION_MS + REVEAL_DURATION_MS;
-
   return (
     <div className="flex flex-col gap-4 items-center justify-center">
       <ColorSwatch color={backgroundColor} />
