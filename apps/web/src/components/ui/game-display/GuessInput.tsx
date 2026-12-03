@@ -2,7 +2,7 @@ import { type SliderProps } from "@cssguessr/shared-types";
 
 export function GuessInput({ values, channels, onSliderChange }: SliderProps) {
   return (
-    <div className="flex w-72 flex-col gap-5 rounded-lg py-4 bg-neutral-900 p-4">
+    <div className="flex w-full flex-col gap-5 rounded-lg py-4 bg-neutral-900 p-4">
       {values.map((value, index) => {
         const { label, min, max, color = "#3b82f6" } = channels[index];
         const pct = ((value - min) / (max - min)) * 100;

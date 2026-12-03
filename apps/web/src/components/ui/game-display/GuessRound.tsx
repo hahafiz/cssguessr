@@ -51,28 +51,25 @@ export default function GuessRound({
   }, [forceSubmit, alreadySubmitted, onSubmit]);
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <div className="flex justify-between"></div>
-      <div className="flex flex-col gap-4 justify-center items-center">
-        <ColorSwatch color={backgroundColor} />
-        <div className="flex flex-col gap-8 justify-center rounded-lg">
-          <GuessInput
-            values={rgbGuess}
-            channels={RGB_CHANNELS}
-            onSliderChange={handleSliderChange}
-          />
-          <Button
-            type="submit"
-            onClick={onSubmit}
-            disabled={isSubmitting || alreadySubmitted}
-          >
-            {alreadySubmitted
-              ? "Submitted"
-              : isSubmitting
-                ? "Submitting..."
-                : "Guess"}
-          </Button>
-        </div>
+    <div className="w-full flex flex-col gap-4 justify-center items-center">
+      <ColorSwatch color={backgroundColor} />
+      <div className="w-full flex flex-col gap-8 justify-center rounded-lg">
+        <GuessInput
+          values={rgbGuess}
+          channels={RGB_CHANNELS}
+          onSliderChange={handleSliderChange}
+        />
+        <Button
+          type="submit"
+          onClick={onSubmit}
+          disabled={isSubmitting || alreadySubmitted}
+        >
+          {alreadySubmitted
+            ? "Submitted"
+            : isSubmitting
+              ? "Submitting..."
+              : "Guess"}
+        </Button>
       </div>
     </div>
   );
