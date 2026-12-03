@@ -7,7 +7,7 @@ export default function Countdown({ duration, remainder }: CountdownProps) {
   const secondsLeft = (Math.floor(msLeft / 100) / 10).toFixed(1);
 
   return (
-    <div className="flex items-center gap-1 bg-neutral-950 p-2 rounded-full text-danger">
+    <div className="flex items-center gap-1 bg-neutral-950 p-2 rounded-full text-red-300">
       <Timer size={16} />
       <p className=" min-w-[4ch] text-right font-mono tabular-nums text-md">
         {secondsLeft}s
