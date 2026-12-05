@@ -127,7 +127,7 @@ export default function SoloGameplay() {
           }}
         />
       ) : (
-        <div className="flex flex-col items-center justify-center">
+        <div className="w-full flex flex-col items-center justify-center">
           <PhaseRevealed
             backgroundColor={backgroundColor}
             userGuess={rgbGuess.join(", ")}
