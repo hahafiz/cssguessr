@@ -202,7 +202,11 @@ router.get(
     try {
       if (
         !isRoundComplete(room_id, round_number) &&
-        !hasRoundEnded(isRoomExist.started_at, round_number)
+        !hasRoundEnded(
+          isRoomExist.started_at,
+          round_number,
+          Date.now() - SUBMIT_GRACE_MS,
+        )
       ) {
         res.status(200).json({ status: "waiting" });
         return;

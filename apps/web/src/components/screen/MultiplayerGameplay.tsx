@@ -6,6 +6,7 @@ import {
   type Room,
   ROUND_DURATION_MS,
   REVEAL_DURATION_MS,
+  SUBMIT_GRACE_MS,
   type GetRoundResult,
 } from "@cssguessr/shared-types";
 import GameOver from "./GameOver";
@@ -72,6 +73,7 @@ export default function MultiplayerGameplay() {
   let elapsed: number;
   let remainder: number | undefined;
   let forceSubmit: boolean = false;
+  let showGuessForm = true;
 
   if (startedAt !== null) {
     elapsed = now - startedAt;
@@ -79,6 +81,10 @@ export default function MultiplayerGameplay() {
     phase = remainder < ROUND_DURATION_MS ? "guessing" : "revealed";
     currentRound = Math.floor(elapsed / totalRoundDuration) + 1;
     forceSubmit = ROUND_DURATION_MS - remainder <= 100;
+    // after the deadline, keep the form mounted until the late submit lands
+    showGuessForm =
+      phase === "guessing" ||
+      (!submitted && remainder < ROUND_DURATION_MS + SUBMIT_GRACE_MS);
   }
 
   // reset to guessing after revealed
@@ -192,7 +198,7 @@ export default function MultiplayerGameplay() {
         points={totalScore}
       />
 
-      {phase === "guessing" ? (
+      {showGuessForm ? (
         <GuessRound
           backgroundColor={backgroundColor}
           roomId={room.id}

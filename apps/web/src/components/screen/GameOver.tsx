@@ -48,7 +48,7 @@ export default function GameOver({ roomId }: GameOverProps) {
     <div className="w-full p-4 flex flex-col gap-4 rounded-lg">
       <h2 className="text-center font-bold text-white">Final Results</h2>
       {result?.status === "complete" ? (
-        <ol className="flex flex-col gap-2">
+        <ol className="flex flex-col gap-4">
           {resultRank(result.scores, (p) => p.total_score).map((p) => (
             <ScoreRow
               key={p.public_id}
