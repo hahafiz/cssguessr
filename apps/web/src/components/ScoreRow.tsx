@@ -27,7 +27,7 @@ export default function ScoreRow({
       </span>
       <span className="font-bold text-primary-500">#{rank}</span>
       <div className="flex-1 flex justify-between items-center">
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-0.5">
           <div className="flex gap-1 items-center text-md">
             {name}
             {isYou && (
