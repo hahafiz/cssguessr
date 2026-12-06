@@ -208,7 +208,7 @@ export default function MultiplayerGameplay() {
           }}
         />
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="w-full flex flex-col gap-4">
           <PhaseRevealed
             backgroundColor={backgroundColor}
             userGuess={rgbGuess.join(", ")}

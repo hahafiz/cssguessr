@@ -7,11 +7,11 @@ export default function ResultsList({
   myPublicId,
 }: ResultsListProps) {
   if (roundResults?.status !== "complete") {
-    return <p className="text-white">Waotomg for results...</p>;
+    return <p className="text-white">Waiting for results...</p>;
   }
 
   return (
-    <ol className="flex flex-col gap-2">
+    <ol className="flex flex-col gap-4">
       {resultRank(roundResults.scores, (p) => p.total_score).map((p) => (
         <ScoreRow
           key={p.public_id}
