@@ -105,7 +105,13 @@ router.post(
     const score = calculateScore(actualRgb, guessRgb);
 
     try {
-      const result = insertQuery.run(room_id, player_id, round_number, score);
+      const result = insertQuery.run(
+        room_id,
+        player_id,
+        round_number,
+        score,
+        JSON.stringify(guessRgb),
+      );
 
       if (Number(result.changes) === 0) {
         const existing = getExistingScore.get(
@@ -200,19 +206,31 @@ router.get(
 
     let allPlayerScore;
     try {
+      const guessingOver = hasRoundEnded(isRoomExist.started_at, round_number);
+      const lateWindowOver = hasRoundEnded(
+        isRoomExist.started_at,
+        round_number,
+        Date.now() - SUBMIT_GRACE_MS,
+      );
       if (
-        !isRoundComplete(room_id, round_number) &&
-        !hasRoundEnded(
-          isRoomExist.started_at,
-          round_number,
-          Date.now() - SUBMIT_GRACE_MS,
-        )
+        !guessingOver ||
+        !(isRoundComplete(room_id, round_number) || lateWindowOver)
       ) {
         res.status(200).json({ status: "waiting" });
         return;
       }
 
-      allPlayerScore = getPlayerScore.all(round_number, round_number, room_id);
+      // allPlayerScore = getPlayerScore.all(round_number, round_number, room_id);
+      const rows = getPlayerScore.all(
+        round_number,
+        round_number,
+        round_number,
+        room_id,
+      ) as { guess: string | null }[];
+      allPlayerScore = rows.map((row) => ({
+        ...row,
+        guess: row.guess ? JSON.parse(row.guess) : null,
+      }));
     } catch (err) {
       res.status(500).json({ error: "Internal server error" });
       return;

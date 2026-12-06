@@ -9,6 +9,11 @@ export function rgbToHex(color: RGBColor): string {
   return hexR + hexG + hexB;
 }
 
+export function formatGuess(color: RGBColor): string {
+  const [red, green, blue] = color;
+  return `#${rgbToHex(color).toUpperCase()} // RGB(${red}, ${green}, ${blue})`;
+}
+
 function channelToLinear(channel: number): number {
   const c = channel / 255;
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;

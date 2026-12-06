@@ -3,7 +3,7 @@ import db from "../database";
 export const getRoomId = db.prepare("SELECT * FROM rooms WHERE id = ?");
 
 export const insertQuery = db.prepare(
-  `INSERT OR IGNORE INTO scores (room_id, player_id, round_number, score) VALUES (?, ?, ?, ?)`,
+  `INSERT OR IGNORE INTO scores (room_id, player_id, round_number, score, guess) VALUES (?, ?, ?, ?, ?)`,
 );
 
 export const getExistingScore = db.prepare(
@@ -19,6 +19,7 @@ export const getPlayerScore = db.prepare(
      p.public_id,
      p.name,
      COALESCE(SUM(CASE WHEN s.round_number = ? THEN s.score ELSE 0 END), 0) AS score,
+     MAX(CASE WHEN s.round_number = ? THEN s.guess END) AS guess,
      COALESCE(SUM(s.score), 0) AS total_score
    FROM players p
    LEFT JOIN scores s

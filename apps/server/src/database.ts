@@ -22,6 +22,7 @@ db.exec(`
     player_id TEXT NOT NULL,
     round_number INTEGER NOT NULL,
     score INTEGER NOT NULL,
+    guess TEXT NOT NULL,
     FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE
   );
 

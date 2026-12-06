@@ -1,4 +1,5 @@
 import type { ScoreRowProps } from "@cssguessr/shared-types";
+import { formatGuess } from "../utils/colors";
 
 export default function ScoreRow({
   rank,
@@ -6,6 +7,7 @@ export default function ScoreRow({
   isYou,
   total,
   roundScore,
+  guess,
 }: ScoreRowProps) {
   const isFirst = rank === 1;
 
@@ -42,24 +44,28 @@ export default function ScoreRow({
                   </strong>
                 )}
               </div>
-              <div className="flex items-center gap-2 text-sm text-neutral-400">
-                <span
-                  aria-hidden="true"
-                  className="size-4 rounded-sm border border-white/20"
-                  style={{ backgroundColor: "#FFFFFF" }}
-                />
-                <span className="tabular nums">
-                  {/* TODO: SHOW PLAYER GUESS HERE */}#FFFFFF
-                </span>
-              </div>
+              {guess !== undefined && (
+                <div className="flex items-center gap-2 text-sm text-neutral-400">
+                  {guess && (
+                    <span
+                      aria-hidden="true"
+                      className="size-4 rounded-sm border border-white/20"
+                      style={{ backgroundColor: `rgb(${guess.join(", ")})` }}
+                    />
+                  )}
+                  <span className="tabular nums">
+                    {guess ? formatGuess(guess) : "No guess"}
+                  </span>
+                </div>
+              )}
             </div>
             <p className="tabular-nums">
-              {total} <span className="text-xs text-neutral-400">PTS</span>
               {roundScore !== undefined && (
-                <span className="pl-2 font-semibold text-green-600">
+                <span className="pr-2 font-semibold text-green-600">
                   [+{roundScore}]
                 </span>
               )}
+              {total} <span className="text-xs text-neutral-400">PTS</span>
             </p>
           </div>
         </div>

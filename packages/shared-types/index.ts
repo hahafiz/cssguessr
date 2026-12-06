@@ -22,6 +22,7 @@ export interface ScoresRow {
   player_id: string;
   round_number: number;
   score: number;
+  guess: string; // JSON tuple "[255, 0, 0]"
 }
 
 export interface ScoreRowProps {
@@ -30,6 +31,7 @@ export interface ScoreRowProps {
   isYou: boolean;
   total: number;
   roundScore?: number;
+  guess?: RGBColor | null; //undefined = hide the line null = never submitted
 }
 
 export interface PlayersRow {
@@ -102,6 +104,7 @@ export interface RoundResultsComplete {
     name: string;
     score: number; // points in this round
     total_score: number; // running total through this round
+    guess: RGBColor | null; // null = never submitted
   }[];
 }
 

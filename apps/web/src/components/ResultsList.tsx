@@ -20,6 +20,7 @@ export default function ResultsList({
           isYou={p.public_id === myPublicId}
           total={p.total_score}
           roundScore={p.score}
+          guess={p.guess}
         />
       ))}
     </ol>
