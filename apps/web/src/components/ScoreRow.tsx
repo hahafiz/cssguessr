@@ -61,7 +61,7 @@ export default function ScoreRow({
             </div>
             <p className="tabular-nums">
               {roundScore !== undefined && (
-                <span className="pr-2 font-semibold text-green-600">
+                <span className="pr-2 font-semibold text-green-400">
                   [+{roundScore}]
                 </span>
               )}
