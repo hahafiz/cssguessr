@@ -25,7 +25,7 @@ export default function ScoreRow({
           <span className="absolute inset-y-0 left-1 w-40 bg-linear-to-r from-current/10 to-transparent" />
         )}
       </span>
-      <span className="font-bold text-primary-500">#{rank}</span>
+      <span className="font-bold text-primary-500 tabular-nums">#{rank}</span>
       <div className="flex-1 flex justify-between items-center">
         <div className="flex flex-col gap-0.5">
           <div className="flex gap-1 items-center text-md">
@@ -36,8 +36,15 @@ export default function ScoreRow({
               </strong>
             )}
           </div>
-          <div className="text-sm text-neutral-400">
-            {/* TODO: SHOW PLAYER GUESS HERE */}#FFFFFF
+          <div className="flex items-center gap-2 text-sm text-neutral-400">
+            <span
+              aria-hidden="true"
+              className="size-4 rounded-sm border border-white/20"
+              style={{ backgroundColor: "#FFFFFF" }}
+            />
+            <span className="tabular nums">
+              {/* TODO: SHOW PLAYER GUESS HERE */}#FFFFFF
+            </span>
           </div>
         </div>
         <p className="tabular-nums">
