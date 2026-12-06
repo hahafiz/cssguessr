@@ -153,7 +153,6 @@ export interface GuessRoundProps {
   backgroundColor: string;
   roomId: string;
   playerId: string;
-  publicId: string;
   currentRound: number;
   alreadySubmitted: boolean;
   forceSubmit?: boolean;
