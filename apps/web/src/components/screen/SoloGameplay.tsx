@@ -130,7 +130,7 @@ export default function SoloGameplay() {
         <div className="w-full flex flex-col items-center justify-center">
           <PhaseRevealed
             backgroundColor={backgroundColor}
-            userGuess={rgbGuess.join(", ")}
+            userGuess={rgbGuess}
           />
           <div className="flex flex-col w-full gap-2 justify-center rounded-lg text-gray-200 p-4">
             <p>Score: {score}</p>

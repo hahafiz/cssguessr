@@ -217,7 +217,7 @@ export default function MultiplayerGameplay() {
         <div className="w-full flex flex-col gap-4">
           <PhaseRevealed
             backgroundColor={backgroundColor}
-            userGuess={rgbGuess.join(", ")}
+            userGuess={rgbGuess}
             remainder={remainder}
           />
           <h2 className="text-center font-bold text-white">

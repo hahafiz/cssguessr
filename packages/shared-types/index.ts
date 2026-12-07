@@ -164,7 +164,7 @@ export interface GuessRoundProps {
 
 export interface PhaseRevealedProps {
   backgroundColor: string;
-  userGuess: string;
+  userGuess: RGBColor;
   remainder?: number;
 }
 
