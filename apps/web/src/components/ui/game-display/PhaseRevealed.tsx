@@ -8,7 +8,7 @@ export default function PhaseRevealed({
 }: PhaseRevealedProps) {
   return (
     <div className="w-full flex flex-col gap-4 items-center justify-center">
-      <div className="flex gap-4">
+      <div className="flex gap-4 w-full">
         <ColorSwatch color={backgroundColor} />
         <ColorSwatch color={"#" + rgbToHex(userGuess)} />
       </div>
