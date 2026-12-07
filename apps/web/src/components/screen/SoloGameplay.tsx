@@ -100,7 +100,7 @@ export default function SoloGameplay() {
   };
 
   if (phase === "complete") {
-    return <GameOver roomId={room.id} playerId={playerId} />;
+    return <GameOver roomId={room.id} />;
   }
 
   return (
