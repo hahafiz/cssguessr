@@ -5,9 +5,12 @@ export function HexLabel({ hex }: { hex: string }) {
     <p className="flex font-mono text-xl uppercase leading-none text-inherit">
       <span className="sr-only">{hex}</span>
       <span aria-hidden>#</span>
-      {hex.split("").map((char, i) => (
-        <HexDigit key={i} char={char} position={i} />
-      ))}
+      {hex
+        .replace("#", "")
+        .split("")
+        .map((char, i) => (
+          <HexDigit key={i} char={char} position={i} />
+        ))}
     </p>
   );
 }

@@ -1,7 +1,7 @@
 import { HEX_SYMBOLS, type HexDigitProps } from "@cssguessr/shared-types";
 
 export function HexDigit({ char, position }: HexDigitProps) {
-  const index = HEX_SYMBOLS.indexOf(char);
+  const index = HEX_SYMBOLS.indexOf(char.toLowerCase());
 
   return (
     <span
