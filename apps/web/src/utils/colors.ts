@@ -32,6 +32,11 @@ export function rgbStringToHex(rgb: string): string {
   return rgbToHex(color);
 }
 
+export function rgbToRgbString(rgb: RGBColor): string {
+  return `rgb(${rgb.join(", ")})`;
+}
+
+// for multiplayer display
 export function formatGuess(color: RGBColor): string {
   // const [red, green, blue] = color;
   // return `${rgbToHex(color).toUpperCase()} // RGB(${red}, ${green}, ${blue})`;
