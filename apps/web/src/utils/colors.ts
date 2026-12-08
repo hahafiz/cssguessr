@@ -2,16 +2,34 @@ import type { RGBColor } from "@cssguessr/shared-types";
 
 export function rgbToHex(color: RGBColor): string {
   const [red, green, blue] = color;
-  const hexR: string = red.toString(16).padStart(2, "0");
-  const hexG: string = green.toString(16).padStart(2, "0");
-  const hexB: string = blue.toString(16).padStart(2, "0");
+  const hexR: string = red.toString(16).padStart(2, "0").toUpperCase();
+  const hexG: string = green.toString(16).padStart(2, "0").toUpperCase();
+  const hexB: string = blue.toString(16).padStart(2, "0").toUpperCase();
 
-  return hexR + hexG + hexB;
+  return "#" + hexR + hexG + hexB;
+}
+
+export function rgbStringToHex(rgb: string): string {
+  const match = rgb.match(/\d+/g);
+
+  if (!match || match.length < 3) {
+    throw new Error(`Invalid RGB string format: "${rgb}"`);
+  }
+
+  const hex = match
+    .slice(0, 3)
+    .map((value) => {
+      const range = Math.max(0, Math.min(255, Number(value)));
+      return range.toString(16).padStart(2, "0");
+    })
+    .join("");
+
+  return `#${hex.toUpperCase()}`;
 }
 
 export function formatGuess(color: RGBColor): string {
   const [red, green, blue] = color;
-  return `#${rgbToHex(color).toUpperCase()} // RGB(${red}, ${green}, ${blue})`;
+  return `${rgbToHex(color).toUpperCase()} // RGB(${red}, ${green}, ${blue})`;
 }
 
 function channelToLinear(channel: number): number {
