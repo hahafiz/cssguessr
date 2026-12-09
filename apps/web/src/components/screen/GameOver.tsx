@@ -12,7 +12,7 @@ import {
 import { useNavigate } from "react-router";
 import { getStoredPublicId } from "../../api/playerId";
 import { resultRank } from "../../utils/result-rank";
-import ScoreRow from "../ScoreRow";
+import ScoreRow from "../ui/game-display/ScoreRow";
 
 export default function GameOver({ roomId }: GameOverProps) {
   const navigate = useNavigate();

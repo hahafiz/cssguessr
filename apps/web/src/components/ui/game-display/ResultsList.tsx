@@ -1,6 +1,6 @@
 import type { ResultsListProps } from "@cssguessr/shared-types";
-import { resultRank } from "../utils/result-rank";
 import ScoreRow from "./ScoreRow";
+import { resultRank } from "../../../utils/result-rank";
 
 export default function ResultsList({
   roundResults,
