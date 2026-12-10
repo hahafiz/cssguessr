@@ -7,6 +7,7 @@ import {
   CreateRoomInput,
   PlayerWithRoom,
   NAME_MAX_LENGTH,
+  START_COUNTDOWN_MS,
 } from "@cssguessr/shared-types";
 import crypto from "crypto";
 import { generateRawColorSequence } from "../utils/colors.ts";
@@ -174,7 +175,11 @@ router.post(
         return;
       }
 
-      changeRoomStatus.run("active", id);
+      changeRoomStatus.run(
+        "active",
+        `+${START_COUNTDOWN_MS / 1000} seconds`,
+        id,
+      );
       startedRoomRow = getRoomId.get(id) as RoomsRow | undefined;
     } catch (err) {
       res.status(500).json({ error: "Internal server error" });

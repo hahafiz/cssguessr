@@ -181,6 +181,17 @@ export default function MultiplayerGameplay() {
     );
   }
 
+  const secondsToStart =
+    startedAt != null ? Math.ceil((startedAt - now) / 1000) : 0;
+  if (secondsToStart > 0) {
+    return (
+      <div className="flex flex-col gap-2 items-center text-white">
+        <p>Get ready!</p>
+        <p className="text-6xl font-bold tabular-nums">{secondsToStart}</p>
+      </div>
+    );
+  }
+
   if (currentRound > room.color_sequence.length) {
     return <GameOver roomId={room.id} />;
   }

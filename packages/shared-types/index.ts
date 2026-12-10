@@ -1,8 +1,9 @@
-export const SEQUENCE_LENGTH = 10;
-export const ROUND_SCORE = 1000;
+export const SEQUENCE_LENGTH = 10; // how many rounds
+export const ROUND_SCORE = 1000; // score limit count
 export const ROUND_DURATION_MS = 10000; // 11000
 export const REVEAL_DURATION_MS = 5000; // 6000
 export const SUBMIT_GRACE_MS = 3000;
+export const START_COUNTDOWN_MS = 5000;
 export const HEX_SYMBOLS = "0123456789abcdef".split("");
 export const LUMINANCE_THRESHOLD = 0.179;
 

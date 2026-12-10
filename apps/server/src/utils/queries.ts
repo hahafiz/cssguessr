@@ -58,7 +58,7 @@ export const roomCapacity = db.prepare(
 );
 
 export const changeRoomStatus = db.prepare(
-  "UPDATE rooms SET status = ?, started_at = CURRENT_TIMESTAMP WHERE id = ?",
+  "UPDATE rooms SET status = ?, started_at = datetime('now', ?) WHERE id = ?",
 );
 
 // completion.ts
