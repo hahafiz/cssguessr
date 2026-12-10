@@ -14,10 +14,10 @@ import { useNavigate, useParams } from "react-router";
 import { getStoredPlayerId, getStoredPublicId } from "../../api/playerId";
 import GuessRound from "../ui/game-display/GuessRound";
 import PhaseRevealed from "../ui/game-display/PhaseRevealed";
-import ResultsList from "../ResultsList";
 import { Button } from "../ui/button/Button";
 import RoomError from "../RoomError";
 import RoundHeader from "../ui/layout/RoundHeader";
+import ResultsList from "../ui/game-display/ResultsList";
 
 export default function MultiplayerGameplay() {
   const [room, setRoom] = useState<Room | null>(null);

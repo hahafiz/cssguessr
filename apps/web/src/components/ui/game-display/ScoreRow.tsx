@@ -1,5 +1,5 @@
 import type { ScoreRowProps } from "@cssguessr/shared-types";
-import { formatGuess } from "../utils/colors";
+import { formatGuess } from "../../../utils/colors";
 
 export default function ScoreRow({
   rank,

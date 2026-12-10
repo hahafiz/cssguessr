@@ -168,6 +168,11 @@ export interface PhaseRevealedProps {
   remainder?: number;
 }
 
+export interface SwatchCardProps {
+  title: string;
+  color: string;
+}
+
 export interface RoundProgressProps {
   current: number;
   total: number;
