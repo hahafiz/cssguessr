@@ -9,6 +9,7 @@ import GuessRound from "../ui/game-display/GuessRound";
 import PhaseRevealed from "../ui/game-display/PhaseRevealed";
 import RoomError from "../RoomError";
 import RoundHeader from "../ui/layout/RoundHeader";
+import { ScoreCard } from "../ui/game-display/ScoreCard";
 
 export default function SoloGameplay() {
   const [room, setRoom] = useState<Room | null>(null);
@@ -133,7 +134,7 @@ export default function SoloGameplay() {
             userGuess={rgbGuess}
           />
           <div className="flex flex-col w-full gap-2 justify-center rounded-lg text-gray-200 mt-4">
-            <p>Score: {score}</p>
+            <ScoreCard score={score} />
             {currentRound < room.color_sequence.length ? (
               <Button variant="primary" onClick={onNextRound}>
                 Next Round

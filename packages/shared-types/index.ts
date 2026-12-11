@@ -205,3 +205,7 @@ export interface RoundHeaderProps {
 export interface PlayerTotal {
   total_score: number;
 }
+
+export interface ScoreCardProps {
+  score: number;
+}
