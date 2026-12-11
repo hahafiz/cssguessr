@@ -20,7 +20,7 @@ export default function RoundHeader({
       : ROUND_DURATION_MS + REVEAL_DURATION_MS;
 
   return (
-    <div className="flex justify-between items-center w-full bg-neutral-900 p-2 rounded-md">
+    <div className="flex justify-between items-center w-full rounded-md">
       <div className="font-semibold flex-1">
         <h3 className="text-xs text-slate-400 tracking-widest">ACTIVE MATCH</h3>
         <RoundProgress current={currentRound} total={totalRound} />

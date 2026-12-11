@@ -8,7 +8,7 @@ export default function PhaseRevealed({
 }: PhaseRevealedProps) {
   return (
     <div className="w-full flex flex-col">
-      <div className="w-full flex gap-4 items-center justify-center">
+      <div className="w-full flex flex-col gap-2 justify-center">
         <SwatchCard title="TARGET SPECS" color={backgroundColor} />
         <SwatchCard title="YOUR GUESS" color={rgbToRgbString(userGuess)} />
       </div>
