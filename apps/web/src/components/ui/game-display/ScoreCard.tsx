@@ -1,16 +1,32 @@
-import type { ScoreCardProps } from "@cssguessr/shared-types";
+import { ROUND_SCORE, type ScoreCardProps } from "@cssguessr/shared-types";
+import { getScoreTier } from "../../../utils/score-tiers";
 
 export function ScoreCard({ score }: ScoreCardProps) {
+  const tier = getScoreTier(score);
+
   return (
-    <div className="flex-1 flex justify-between rounded-lg p-4 text-neutral-200 bg-linear-to-r from-primary-400/20 to-primary-400/5">
-      <div className="flex gap-2 items-center">
-        <h3 className="text-neutral-300 text-sm">SCORE</h3>
-        <p className="text-neutral-50 text-2xl font-mono font-bold">
-          +{score} PTS
+    <div
+      role="status"
+      className={`flex items-center justify-between gap-3 rounded-lg border p-4 bg-linear-to-r ${tier.gradient} ${tier.border}`}
+    >
+      {/* for screen reader only. hidden */}
+      <span className="sr-only">
+        Round score {score} out of {ROUND_SCORE}. {tier.label}.
+      </span>
+      <div aria-hidden="true" className="flex flex-col">
+        <span className="text-xs font-medium uppercase tracking-wider text-neutral-300">
+          Round score
+        </span>
+        <p className="font-mono tabular-nums text-neutral-50">
+          <span className="text-4xl font-bold">+{score}</span>
+          <span className="ml-1 text-sm text-neutral-300">/ {ROUND_SCORE}</span>
         </p>
       </div>
-      <span className="px-2 py-1 rounded-sm flex items-center bg-primary-500/20 text-primary-100 text-sm">
-        WAY OFF // CLOSE // SPOT ON
+      <span
+        aria-hidden="true"
+        className={`rounded-sm bg-neutral-950/40 px-2.5 py-1 text-sm font-semibold ${tier.labelText}`}
+      >
+        {tier.label}
       </span>
     </div>
   );

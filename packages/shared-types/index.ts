@@ -209,3 +209,42 @@ export interface PlayerTotal {
 export interface ScoreCardProps {
   score: number;
 }
+
+export interface ScoreTier {
+  min: number;
+  label: string;
+  gradient: string;
+  border: string;
+  labelText: string;
+}
+
+export const SCORE_TIERS: ScoreTier[] = [
+  {
+    min: 0.9,
+    label: "Spot on",
+    gradient: "from-amber-400/20 to-amber-400/5",
+    border: "border-amber-300/40",
+    labelText: "text-amber-300",
+  },
+  {
+    min: 0.75,
+    label: "Quite close",
+    gradient: "from-primary-400/20 to-primary-400/5",
+    border: "border-primary-300/40",
+    labelText: "text-primary-300",
+  },
+  {
+    min: 0.5,
+    label: "Getting colder",
+    gradient: "from-sky-400/20 to-sky-400/5",
+    border: "border-sky-300/90",
+    labelText: "text-sky-300",
+  },
+  {
+    min: 0,
+    label: "Way off",
+    gradient: "from-slate-400/20 to-slate-400/5",
+    border: "border-slate-300/30",
+    labelText: "text-slate-300",
+  },
+];

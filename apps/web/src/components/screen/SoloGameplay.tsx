@@ -133,7 +133,7 @@ export default function SoloGameplay() {
             backgroundColor={backgroundColor}
             userGuess={rgbGuess}
           />
-          <div className="flex flex-col w-full gap-4 justify-center rounded-lg text-gray-200 mt-4">
+          <div className="flex flex-col w-full gap-4 justify-center rounded-lg mt-4">
             <ScoreCard score={score} />
             {currentRound < room.color_sequence.length ? (
               <Button variant="primary" onClick={onNextRound}>
