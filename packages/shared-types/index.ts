@@ -235,10 +235,17 @@ export const SCORE_TIERS: ScoreTier[] = [
   },
   {
     min: 0.5,
-    label: "Getting colder",
+    label: "Not bad",
     gradient: "from-sky-400/20 to-sky-400/5",
     border: "border-sky-300/90",
     labelText: "text-sky-300",
+  },
+  {
+    min: 0.25,
+    label: "Off the mark",
+    gradient: "from-indigo-400/20 to-indigo-400/5",
+    border: "border-indigo-300/90",
+    labelText: "text-indigo-300",
   },
   {
     min: 0,
