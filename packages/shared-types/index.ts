@@ -5,7 +5,13 @@ export const REVEAL_DURATION_MS = 5000; // 6000
 export const SUBMIT_GRACE_MS = 3000;
 export const START_COUNTDOWN_MS = 5000;
 export const HEX_SYMBOLS = "0123456789abcdef".split("");
-export const LUMINANCE_THRESHOLD = 0.179;
+export const LUMINANCE_THRESHOLD = 0.179; // for practice mode text color
+export const MAX_CHANNEL = 255;
+export const CHANNELS = [
+  { label: "R", name: "Red", track: "from-neutral-950 to-red-500" },
+  { label: "G", name: "Green", track: "from-neutral-950 to-green-500" },
+  { label: "B", name: "Blue", track: "from-neutral-950 to-blue-500" },
+] as const;
 
 // tables types
 export interface RoomsRow {
@@ -255,3 +261,16 @@ export const SCORE_TIERS: ScoreTier[] = [
     labelText: "text-slate-300",
   },
 ];
+
+export interface ChannelRowProps {
+  label: string;
+  name: string;
+  track: string;
+  target: number;
+  guess: number;
+}
+
+export interface ChannelAccuracyProps {
+  target: RGBColor;
+  guess: RGBColor;
+}

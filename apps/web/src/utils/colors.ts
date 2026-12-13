@@ -1,37 +1,28 @@
 import type { RGBColor } from "@cssguessr/shared-types";
 
+// [255, 255, 255] >>> #ffffff
 export function rgbToHex(color: RGBColor): string {
-  // const [red, green, blue] = color;
-  // const hexR: string = red.toString(16).padStart(2, "0");
-  // const hexG: string = green.toString(16).padStart(2, "0");
-  // const hexB: string = blue.toString(16).padStart(2, "0");
-
-  // return "#" + hexR + hexG + hexB;
   const hex = color.map((c) => c.toString(16).padStart(2, "0")).join("");
   return `#${hex.toUpperCase()}`;
 }
 
-export function rgbStringToHex(rgb: string): string {
+// (255, 255, 255) >>> [255, 255, 255]
+export function rgbStringToRgb(rgb: string): RGBColor {
   const match = rgb.match(/\d+/g);
 
   if (!match || match.length < 3) {
     throw new Error(`Invalid RGB string format: "${rgb}"`);
   }
 
-  // const hex = match
-  //   .slice(0, 3)
-  //   .map((value) => {
-  //     const range = Math.max(0, Math.min(255, Number(value)));
-  //     return range.toString(16).padStart(2, "0");
-  //   })
-  //   .join("");
-  const color = match
-    .slice(0, 3)
-    .map((v) => Math.min(255, Number(v))) as RGBColor;
-
-  return rgbToHex(color);
+  return match.slice(0, 3).map((v) => Math.min(255, Number(v))) as RGBColor;
 }
 
+// (255, 255, 255) >>> #ffffff
+export function rgbStringToHex(rgb: string): string {
+  return rgbToHex(rgbStringToRgb(rgb));
+}
+
+// [255, 255, 255] >>> (255, 255, 255)
 export function rgbToRgbString(rgb: RGBColor): string {
   return `rgb(${rgb.join(", ")})`;
 }
