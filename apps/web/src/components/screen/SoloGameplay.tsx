@@ -107,7 +107,7 @@ export default function SoloGameplay() {
   }
 
   return (
-    <div className="flex flex-col gap-4 items-center justify-center w-full p-4">
+    <div className="flex flex-col gap-4 items-center justify-center w-full h-screen p-4">
       <RoundHeader
         currentRound={currentRound}
         totalRound={room.color_sequence.length}
@@ -130,7 +130,7 @@ export default function SoloGameplay() {
           }}
         />
       ) : (
-        <div className="w-full flex flex-col items-center justify-center">
+        <div className="w-full flex flex-col items-center justify-center h-screen">
           <PhaseRevealed
             backgroundColor={backgroundColor}
             userGuess={rgbGuess}
