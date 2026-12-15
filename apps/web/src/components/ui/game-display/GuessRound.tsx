@@ -61,6 +61,7 @@ export default function GuessRound({
         />
         <Button
           type="submit"
+          size="xl"
           onClick={onSubmit}
           disabled={isSubmitting || alreadySubmitted}
         >

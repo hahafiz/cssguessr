@@ -200,7 +200,7 @@ export default function MultiplayerGameplay() {
   const isLastRound = currentRound === room.color_sequence.length;
 
   return (
-    <div className="flex flex-col gap-8 items-center justify-center w-full p-4">
+    <div className="flex flex-col gap-8 items-center justify-center w-full h-screen p-4">
       <RoundHeader
         currentRound={currentRound}
         totalRound={room.color_sequence.length}
@@ -225,7 +225,7 @@ export default function MultiplayerGameplay() {
           }}
         />
       ) : (
-        <div className="w-full flex flex-col gap-4">
+        <div className="w-full flex flex-col gap-4 h-screen">
           <PhaseRevealed
             backgroundColor={backgroundColor}
             userGuess={rgbGuess}

@@ -129,7 +129,12 @@ export default function GameOptions() {
         </p>
       )}
 
-      <Button variant="primary" onClick={onCreateGame} disabled={isSubmitting}>
+      <Button
+        variant="primary"
+        size="xl"
+        onClick={onCreateGame}
+        disabled={isSubmitting}
+      >
         start_game
       </Button>
     </div>

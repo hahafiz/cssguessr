@@ -12,7 +12,6 @@ export default function PhaseRevealed({
         <SwatchCard title="TARGET SPECS" color={backgroundColor} />
         <SwatchCard title="YOUR GUESS" color={rgbToRgbString(userGuess)} />
       </div>
-      {/* COLOR ACCURACY METRIC HERE */}
     </div>
   );
 }

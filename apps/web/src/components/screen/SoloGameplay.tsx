@@ -142,7 +142,7 @@ export default function SoloGameplay() {
             />
             <ScoreCard score={score} />
             {currentRound < room.color_sequence.length ? (
-              <Button variant="primary" onClick={onNextRound}>
+              <Button variant="primary" size="xl" onClick={onNextRound}>
                 Next Round
               </Button>
             ) : (

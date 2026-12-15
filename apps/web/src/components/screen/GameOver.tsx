@@ -62,7 +62,7 @@ export default function GameOver({ roomId }: GameOverProps) {
       ) : (
         <p className="text-white">Waiting for results..</p>
       )}
-      <Button variant="primary" onClick={() => navigate("/")}>
+      <Button variant="primary" size="xl" onClick={() => navigate("/")}>
         Return to Main Menu
       </Button>
     </div>

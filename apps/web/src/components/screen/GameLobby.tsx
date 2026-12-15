@@ -214,8 +214,8 @@ export default function GameLobby() {
         ))}
       </div>
       {isHost ? (
-        <Button variant="primary" onClick={onStart}>
-          Start Game
+        <Button variant="primary" size="xl" onClick={onStart}>
+          start_game
         </Button>
       ) : (
         <p className="text-white">Waiting for host to start</p>
