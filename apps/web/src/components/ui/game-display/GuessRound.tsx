@@ -51,8 +51,8 @@ export default function GuessRound({
   }, [forceSubmit, alreadySubmitted, onSubmit]);
 
   return (
-    <div className="w-full flex flex-col gap-4 justify-center items-center h-full">
-      <ColorSwatch color={backgroundColor} />
+    <div className="w-full flex flex-col gap-4 justify-center items-center">
+      {/* <ColorSwatch color={backgroundColor} /> */}
       <div className="w-full flex flex-col gap-8 justify-center rounded-lg">
         <GuessInput
           values={rgbGuess}

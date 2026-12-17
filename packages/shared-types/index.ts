@@ -178,6 +178,7 @@ export interface PhaseRevealedProps {
 export interface SwatchCardProps {
   title: string;
   color: string;
+  css?: string;
 }
 
 export interface RoundProgressProps {

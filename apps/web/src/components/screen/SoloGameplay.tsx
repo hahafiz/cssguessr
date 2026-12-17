@@ -12,6 +12,7 @@ import RoundHeader from "../ui/layout/RoundHeader";
 import { ScoreCard } from "../ui/game-display/ScoreCard";
 import { ChannelAccuracy } from "../ui/game-display/ChannelAccuracy";
 import { rgbStringToRgb } from "../../utils/colors";
+import SwatchStage from "../ui/game-display/SwatchStage";
 
 export default function SoloGameplay() {
   const [room, setRoom] = useState<Room | null>(null);
@@ -114,6 +115,11 @@ export default function SoloGameplay() {
         phase={phase}
         points={totalScore}
       />
+      <SwatchStage
+        phase={phase}
+        backgroundColor={backgroundColor}
+        userGuess={rgbGuess}
+      />
       {phase === "guessing" ? (
         <GuessRound
           backgroundColor={backgroundColor}
@@ -130,11 +136,11 @@ export default function SoloGameplay() {
           }}
         />
       ) : (
-        <div className="w-full flex flex-col items-center justify-center h-screen">
-          <PhaseRevealed
+        <div className="w-full flex flex-col items-center justify-center">
+          {/* <PhaseRevealed
             backgroundColor={backgroundColor}
             userGuess={rgbGuess}
-          />
+          /> */}
           <div className="flex flex-col w-full gap-4 justify-center rounded-lg mt-4">
             <ChannelAccuracy
               target={rgbStringToRgb(backgroundColor)}
