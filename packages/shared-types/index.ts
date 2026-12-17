@@ -274,3 +274,10 @@ export interface ChannelAccuracyProps {
   target: RGBColor;
   guess: RGBColor;
 }
+
+export interface SwatchStageProps {
+  phase: Phase;
+  backgroundColor: string;
+  userGuess: RGBColor;
+  remainder?: number;
+}
