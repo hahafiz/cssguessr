@@ -13,11 +13,11 @@ import GameOver from "./GameOver";
 import { useNavigate, useParams } from "react-router";
 import { getStoredPlayerId, getStoredPublicId } from "../../api/playerId";
 import GuessRound from "../ui/game-display/GuessRound";
-import PhaseRevealed from "../ui/game-display/PhaseRevealed";
 import { Button } from "../ui/button/Button";
 import RoomError from "../RoomError";
 import RoundHeader from "../ui/layout/RoundHeader";
 import ResultsList from "../ui/game-display/ResultsList";
+import SwatchStage from "../ui/game-display/SwatchStage";
 
 export default function MultiplayerGameplay() {
   const [room, setRoom] = useState<Room | null>(null);
@@ -200,7 +200,7 @@ export default function MultiplayerGameplay() {
   const isLastRound = currentRound === room.color_sequence.length;
 
   return (
-    <div className="flex flex-col gap-8 items-center justify-center w-full h-screen p-4">
+    <div className="flex flex-col gap-4 items-center justify-center w-full h-screen p-4">
       <RoundHeader
         currentRound={currentRound}
         totalRound={room.color_sequence.length}
@@ -208,10 +208,13 @@ export default function MultiplayerGameplay() {
         phase={phase}
         points={totalScore}
       />
-
+      <SwatchStage
+        phase={phase}
+        backgroundColor={backgroundColor}
+        userGuess={rgbGuess}
+      />
       {showGuessForm ? (
         <GuessRound
-          backgroundColor={backgroundColor}
           roomId={room.id}
           playerId={playerId}
           currentRound={currentRound}
@@ -225,12 +228,7 @@ export default function MultiplayerGameplay() {
           }}
         />
       ) : (
-        <div className="w-full flex flex-col gap-4 h-screen">
-          <PhaseRevealed
-            backgroundColor={backgroundColor}
-            userGuess={rgbGuess}
-            remainder={remainder}
-          />
+        <div className="w-full flex flex-col gap-4">
           <h2 className="text-center font-bold text-white">
             {isLastRound
               ? "Final standings"
