@@ -12,7 +12,12 @@ export default function SwatchStage({
       <div
         className={`w-full flex flex-col justify-center flex-1 transition-all duration-200 ease-in-out ${phase === "guessing" ? "gap-0" : "gap-2"}`}
       >
-        <SwatchCard title="TARGET SPECS" color={backgroundColor} css="grow-1" />
+        <SwatchCard
+          title="TARGET SPECS"
+          color={backgroundColor}
+          css="grow-1"
+          phase={phase}
+        />
         <SwatchCard
           title="YOUR GUESS"
           color={rgbToRgbString(userGuess)}

@@ -160,7 +160,6 @@ export interface PlayerListItem {
 }
 
 export interface GuessRoundProps {
-  backgroundColor: string;
   roomId: string;
   playerId: string;
   currentRound: number;
@@ -179,6 +178,7 @@ export interface SwatchCardProps {
   title: string;
   color: string;
   css?: string;
+  phase?: Phase;
 }
 
 export interface RoundProgressProps {

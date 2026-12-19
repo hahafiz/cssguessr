@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ColorSwatch } from "./ColorSwatch";
 import { GuessInput } from "./GuessInput";
 import { Button } from "../button/Button";
 import {
@@ -10,7 +9,6 @@ import {
 import { submitScore } from "../../../api/rooms";
 
 export default function GuessRound({
-  backgroundColor,
   roomId,
   playerId,
   currentRound,
@@ -51,27 +49,24 @@ export default function GuessRound({
   }, [forceSubmit, alreadySubmitted, onSubmit]);
 
   return (
-    <div className="w-full flex flex-col gap-4 justify-center items-center">
-      {/* <ColorSwatch color={backgroundColor} /> */}
-      <div className="w-full flex flex-col gap-8 justify-center rounded-lg">
-        <GuessInput
-          values={rgbGuess}
-          channels={RGB_CHANNELS}
-          onSliderChange={handleSliderChange}
-        />
-        <Button
-          type="submit"
-          size="xl"
-          onClick={onSubmit}
-          disabled={isSubmitting || alreadySubmitted}
-        >
-          {alreadySubmitted
-            ? "Submitted"
-            : isSubmitting
-              ? "Submitting..."
-              : "Guess"}
-        </Button>
-      </div>
+    <div className="w-full flex flex-col gap-4 justify-center rounded-lg">
+      <GuessInput
+        values={rgbGuess}
+        channels={RGB_CHANNELS}
+        onSliderChange={handleSliderChange}
+      />
+      <Button
+        type="submit"
+        size="xl"
+        onClick={onSubmit}
+        disabled={isSubmitting || alreadySubmitted}
+      >
+        {alreadySubmitted
+          ? "Submitted"
+          : isSubmitting
+            ? "Submitting..."
+            : "Guess"}
+      </Button>
     </div>
   );
 }

@@ -6,7 +6,6 @@ import GameOver from "./GameOver";
 import { useParams } from "react-router";
 import { getStoredPlayerId, getStoredPublicId } from "../../api/playerId";
 import GuessRound from "../ui/game-display/GuessRound";
-import PhaseRevealed from "../ui/game-display/PhaseRevealed";
 import RoomError from "../RoomError";
 import RoundHeader from "../ui/layout/RoundHeader";
 import { ScoreCard } from "../ui/game-display/ScoreCard";
@@ -122,7 +121,6 @@ export default function SoloGameplay() {
       />
       {phase === "guessing" ? (
         <GuessRound
-          backgroundColor={backgroundColor}
           roomId={room.id}
           playerId={playerId}
           currentRound={currentRound}
@@ -136,27 +134,21 @@ export default function SoloGameplay() {
           }}
         />
       ) : (
-        <div className="w-full flex flex-col items-center justify-center">
-          {/* <PhaseRevealed
-            backgroundColor={backgroundColor}
-            userGuess={rgbGuess}
-          /> */}
-          <div className="flex flex-col w-full gap-4 justify-center rounded-lg mt-4">
-            <ChannelAccuracy
-              target={rgbStringToRgb(backgroundColor)}
-              guess={rgbGuess}
-            />
-            <ScoreCard score={score} />
-            {currentRound < room.color_sequence.length ? (
-              <Button variant="primary" size="xl" onClick={onNextRound}>
-                Next Round
-              </Button>
-            ) : (
-              <Button variant="primary" onClick={onContinue}>
-                Continue
-              </Button>
-            )}
-          </div>
+        <div className="w-full flex flex-col justify-center rounded-lg gap-4">
+          <ChannelAccuracy
+            target={rgbStringToRgb(backgroundColor)}
+            guess={rgbGuess}
+          />
+          <ScoreCard score={score} />
+          {currentRound < room.color_sequence.length ? (
+            <Button variant="primary" size="xl" onClick={onNextRound}>
+              Next Round
+            </Button>
+          ) : (
+            <Button variant="primary" onClick={onContinue}>
+              Continue
+            </Button>
+          )}
         </div>
       )}
     </div>
