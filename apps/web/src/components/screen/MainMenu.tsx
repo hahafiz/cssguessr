@@ -50,6 +50,15 @@ export default function MainMenu() {
           icon={c.icon}
         />
       ))}
+      <div>
+        <h2>How to play</h2>
+        <p>See a color. Guess its values. Score points</p>
+        <ol>
+          <li>1. Look at the color on screen</li>
+          <li>2. Guess what it's made of</li>
+          <li>3. Submit to see how close you were</li>
+        </ol>
+      </div>
     </div>
   );
 }
