@@ -172,25 +172,25 @@ importers:
 
   apps/server:
     dependencies:
+      '@cssguessr/shared-types':
+        specifier: workspace:*
+        version: link:../../packages/shared-types
       cors:
         specifier: ^2.8.6
         version: 2.8.6
       express:
         specifier: ^5.2.1
         version: 5.2.1
+      tsx:
+        specifier: ^4.22.4
+        version: 4.23.0
     devDependencies:
-      '@cssguessr/shared-types':
-        specifier: workspace:*
-        version: link:../../packages/shared-types
       '@types/cors':
         specifier: ^2.8.19
         version: 2.8.19
       '@types/express':
         specifier: ^5.0.6
         version: 5.0.6
-      tsx:
-        specifier: ^4.22.4
-        version: 4.23.0
       typescript:
         specifier: ^6.0.3
         version: 6.0.3

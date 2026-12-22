@@ -1,7 +1,9 @@
 import { DatabaseSync } from "node:sqlite";
 import { RawColor, Room, RoomsRow } from "@cssguessr/shared-types";
 import { formatColorSequence } from "./utils/colors";
+import { mkdirSync } from "fs";
 
+mkdirSync("./data", { recursive: true });
 const db = new DatabaseSync("./data/cssguessr.db");
 
 db.exec(`
