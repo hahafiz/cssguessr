@@ -11,7 +11,7 @@ export default function GameOptions() {
 
   const [maxPlayers, setMaxPlayers] = useState(2);
   const [colorFormat, setColorFormat] = useState<"rgb" | "hsl">("rgb");
-  const [inputMethod, setInputMethod] = useState<"slider" | "hex">("slider");
+  const [, setInputMethod] = useState<"slider" | "hex">("slider");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();

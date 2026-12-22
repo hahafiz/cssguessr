@@ -22,7 +22,7 @@ import SwatchStage from "../ui/game-display/SwatchStage";
 export default function MultiplayerGameplay() {
   const [room, setRoom] = useState<Room | null>(null);
   const [now, setNow] = useState<number>(Date.now);
-  const [score, setScore] = useState<number>(0);
+  const [, setScore] = useState<number>(0);
   const [rgbGuess, setRgbGuess] = useState<RGBColor>([0, 0, 0]);
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [roundResults, setRoundResults] = useState<GetRoundResult | null>(null);
