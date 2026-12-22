@@ -14,6 +14,7 @@ export default function GameOptions() {
   const [, setInputMethod] = useState<"slider" | "hex">("slider");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isWaking, setIsWaking] = useState(false);
   const navigate = useNavigate();
 
   if (mode !== "solo" && mode !== "party") {
@@ -33,6 +34,7 @@ export default function GameOptions() {
 
     setError(null);
     setIsSubmitting(true);
+    const timer = setTimeout(() => setIsWaking(true), 3000);
     try {
       const newRoom = await createRoom({
         max_players: mode === "party" ? maxPlayers : 1,
@@ -51,6 +53,8 @@ export default function GameOptions() {
       console.error("Failed to create game: ", err);
       setError("Could not create the game. Please try again");
     } finally {
+      clearTimeout(timer);
+      setIsWaking(false);
       setIsSubmitting(false);
     }
   };
@@ -128,7 +132,11 @@ export default function GameOptions() {
           {error}
         </p>
       )}
-
+      {isWaking && (
+        <p role="status" className="text-white font-mono text-xs">
+          Waking up the server, this can take a minute...
+        </p>
+      )}
       <Button
         variant="primary"
         size="xl"
