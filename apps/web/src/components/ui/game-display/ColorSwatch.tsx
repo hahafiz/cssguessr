@@ -1,4 +1,8 @@
-import type { ColorSwatchProps } from "@cssguessr/shared-types";
+interface ColorSwatchProps {
+  color: string;
+  textColor?: string;
+  children?: React.ReactNode;
+}
 
 export function ColorSwatch({ color, children, textColor }: ColorSwatchProps) {
   return (

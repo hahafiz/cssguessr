@@ -1,0 +1,2 @@
+-- Migration number: 0002 	 2026-12-25T12:25:20.426Z
+ALTER TABLE scores ADD COLUMN guess TEXT NOT NULL DEFAULT '';

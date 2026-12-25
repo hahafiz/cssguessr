@@ -26,3 +26,4 @@ dist-ssr
 .env
 TIMELINE.md
 SCHEMA.md
+.wrangler/

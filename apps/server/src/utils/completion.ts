@@ -1,6 +1,5 @@
 // TO CHECK IF THE ROUND OR GAME IS COMPLETED BY ALL PLAYERS
 
-import db from "./../database.ts";
 import {
   SEQUENCE_LENGTH,
   ROUND_DURATION_MS,
@@ -36,37 +35,35 @@ export function hasGameEnded(
   return now >= start + SEQUENCE_LENGTH * ROUND_CYCLE_MS;
 }
 
-// how many distinct player in this room have submitted a score
-export function getSubmittedPlayerCount(
+export async function getSubmittedPlayerCount(
   room_id: string,
   round_number: number | null = null,
-): number {
-  const result = scoreCountQuery.get(room_id, round_number, round_number) as
-    | { player_count: number }
-    | undefined;
+): Promise<number> {
+  const result = await scoreCountQuery
+    .bind(room_id, round_number, round_number)
+    .first<{ player_count: number }>();
 
   return result?.player_count ?? 0;
 }
 
-// how many players have actually joined this room
-export function getPlayerCount(room_id: string): number {
-  const result = playerCountQuery.get(room_id) as { count: number } | undefined;
+export async function getPlayerCount(room_id: string): Promise<number> {
+  const result = await playerCountQuery
+    .bind(room_id)
+    .first<{ count: number }>();
 
   return result?.count ?? 0;
 }
 
-// has every player in the room submitted a score for this specific round?
-export function isRoundComplete(
+export async function isRoundComplete(
   room_id: string,
   round_number: number | null = null,
-): boolean {
-  const submitted = getSubmittedPlayerCount(room_id, round_number);
-  const totalPlayers = getPlayerCount(room_id);
+): Promise<boolean> {
+  const submitted = await getSubmittedPlayerCount(room_id, round_number);
+  const totalPlayers = await getPlayerCount(room_id);
 
   return totalPlayers > 0 && submitted === totalPlayers;
 }
 
-// everyone submitted the last round ?
-export function isGameComplete(room_id: string): boolean {
+export function isGameComplete(room_id: string): Promise<boolean> {
   return isRoundComplete(room_id, SEQUENCE_LENGTH);
 }
