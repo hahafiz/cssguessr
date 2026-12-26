@@ -6,7 +6,7 @@
     "dev": "wrangler dev",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "deploy": "wrangler deploy"
+    "deploy": "pnpm typecheck && pnpm --dir ../web build && wrangler deploy"
   },
   "dependencies": {
     "@cssguessr/shared-types": "workspace:*",
