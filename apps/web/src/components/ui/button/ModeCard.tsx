@@ -6,6 +6,7 @@ export default function ModeCard({
   label,
   path,
   icon: Icon,
+  desc,
 }: MenuOptionsConfig) {
   return (
     <Link
@@ -20,9 +21,7 @@ export default function ModeCard({
           <span className="text-base font-semibold">{label}</span>
           <ArrowRight className="size-4" />
         </div>
-        <span className="text-sm text-neutral-300 font-light">
-          Lorem ipsum dolor sit amet consectoetur
-        </span>
+        <span className="text-sm text-neutral-300 font-light">{desc}</span>
       </div>
     </Link>
   );

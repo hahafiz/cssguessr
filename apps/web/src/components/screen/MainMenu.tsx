@@ -14,6 +14,7 @@ export interface MenuOptionsConfig {
   label: string;
   path: string;
   icon: LucideIcon;
+  desc: string;
 }
 
 export default function MainMenu() {
@@ -23,14 +24,22 @@ export default function MainMenu() {
       label: "Singleplayer",
       path: "/setup?mode=solo",
       icon: PaintBucket,
+      desc: "10 rounds. How close can you get?",
     },
     {
       id: "party",
       label: "Create Party",
       path: "/setup?mode=party",
       icon: Component,
+      desc: "Ruin a friendship over shades of teal.",
     },
-    { id: "practice", label: "Practice", path: "/practice", icon: Palette },
+    {
+      id: "practice",
+      label: "Practice",
+      path: "/practice",
+      icon: Palette,
+      desc: "Be bad at this in private.",
+    },
   ];
 
   return (
@@ -48,6 +57,7 @@ export default function MainMenu() {
           label={c.label}
           path={c.path}
           icon={c.icon}
+          desc={c.desc}
         />
       ))}
     </div>
