@@ -135,12 +135,6 @@ export interface ColorChannel {
   color?: string;
 }
 
-export interface ColorSwatchProps {
-  color: string;
-  textColor?: string;
-  children?: React.ReactNode;
-}
-
 export interface SliderProps {
   values: RGBColor;
   channels: ColorChannel[];

@@ -25,7 +25,6 @@ import {
 import { calculateScore, hslToRgb } from "../utils/colors.ts";
 
 const router = Router();
-const SQLITE_CONSTRAINT_FOREIGNKEY = 787;
 
 // POST /room/:id/score - submit score
 router.post(
@@ -55,20 +54,19 @@ router.post(
       return;
     }
 
-    const roomRow = getRoomId.get(room_id) as RoomsRow | undefined;
+    const roomRow = await getRoomId.bind(room_id).first<RoomsRow>();
     if (!roomRow) {
       res.status(404).json({ error: "Room not found" });
       return;
     }
 
     // the player must belong to this room
-    if (!getPlayerRow.get(room_id, player_id)) {
+    if (!(await getPlayerRow.bind(room_id, player_id).first())) {
       res.status(403).json({ error: "Player is not in this room" });
       return;
     }
 
-    // multiplayer room only accept scores after the host starts them
-    // solo rooms (max_players === 1) never get a started_at, so they exempt
+    // solo rooms (max_players === 1) never get a started_at, so they are exempt
     if (roomRow.max_players > 1 && !roomRow.started_at) {
       res.status(400).json({ error: "Game has not started yet" });
       return;
@@ -96,7 +94,7 @@ router.post(
     if (!channels.every((c) => Number.isInteger(c) && c >= 0 && c <= 255)) {
       res
         .status(400)
-        .json({ error: "guessed_r/g/b must be intergers from 0 to 255" });
+        .json({ error: "guessed_r/g/b must be integers from 0 to 255" });
       return;
     }
 
@@ -105,32 +103,28 @@ router.post(
     const score = calculateScore(actualRgb, guessRgb);
 
     try {
-      const result = insertQuery.run(
-        room_id,
-        player_id,
-        round_number,
-        score,
-        JSON.stringify(guessRgb),
-      );
+      const { meta } = await insertQuery
+        .bind(room_id, player_id, round_number, score, JSON.stringify(guessRgb))
+        .run();
+      const result = {
+        changes: meta.changes,
+        lastInsertRowId: meta.last_row_id,
+      };
 
-      if (Number(result.changes) === 0) {
-        const existing = getExistingScore.get(
-          room_id,
-          player_id,
-          round_number,
-        ) as { score: number } | undefined;
+      if (meta.changes === 0) {
+        const existing = await getExistingScore
+          .bind(room_id, player_id, round_number)
+          .first<{ score: number }>();
 
         res.status(200).json({ ...result, score: existing?.score ?? score });
         return;
       }
       res.status(201).json({ ...result, score });
     } catch (err) {
-      const isForeignKeyError =
+      if (
         err instanceof Error &&
-        "errcode" in err &&
-        err.errcode === SQLITE_CONSTRAINT_FOREIGNKEY;
-
-      if (isForeignKeyError) {
+        err.message.includes("FOREIGN KEY constraint failed")
+      ) {
         res.status(404).json({ error: "Room not found" });
         return;
       }
@@ -152,26 +146,25 @@ router.get(
       return;
     }
 
-    const isRoomExist = getRoomId.get(room_id) as RoomsRow | undefined;
-    if (!isRoomExist) {
+    const room = await getRoomId.bind(room_id).first<RoomsRow>();
+    if (!room) {
       res.status(404).json({ error: "Room ID is not found" });
       return;
     }
 
-    let allPlayerScore;
     try {
-      if (!isGameComplete(room_id) && !hasGameEnded(isRoomExist.started_at)) {
+      if (!(await isGameComplete(room_id)) && !hasGameEnded(room.started_at)) {
         res.status(200).json({ status: "waiting" });
         return;
       }
 
-      expireRoom.run(room_id);
-      allPlayerScore = getPlayerFinalScore.all(room_id);
+      await expireRoom.bind(room_id).run();
+      const { results } = await getPlayerFinalScore.bind(room_id).all();
+      res.json({ status: "complete", scores: results });
     } catch (err) {
+      console.error("Error fetching results: ", err);
       res.status(500).json({ error: "Internal server error" });
-      return;
     }
-    res.json({ status: "complete", scores: allPlayerScore });
   },
 );
 
@@ -186,7 +179,7 @@ router.get(
       return;
     }
 
-    const round_number: number = Number(raw_round_number);
+    const round_number = Number(raw_round_number);
     if (
       !Number.isInteger(round_number) ||
       round_number < 1 ||
@@ -198,44 +191,34 @@ router.get(
       return;
     }
 
-    const isRoomExist = getRoomId.get(room_id) as RoomsRow | undefined;
-    if (!isRoomExist) {
+    const room = await getRoomId.bind(room_id).first<RoomsRow>();
+    if (!room) {
       res.status(404).json({ error: "Room ID is not found" });
       return;
     }
 
-    let allPlayerScore;
     try {
-      const guessingOver = hasRoundEnded(isRoomExist.started_at, round_number);
-      const lateWindowOver = hasRoundEnded(
-        isRoomExist.started_at,
-        round_number,
-        Date.now() - SUBMIT_GRACE_MS,
-      );
       if (
-        !guessingOver ||
-        !(isRoundComplete(room_id, round_number) || lateWindowOver)
+        !(await isRoundComplete(room_id, round_number)) &&
+        !hasRoundEnded(room.started_at, round_number)
       ) {
         res.status(200).json({ status: "waiting" });
         return;
       }
 
-      // allPlayerScore = getPlayerScore.all(round_number, round_number, room_id);
-      const rows = getPlayerScore.all(
-        round_number,
-        round_number,
-        round_number,
-        room_id,
-      ) as { guess: string | null }[];
-      allPlayerScore = rows.map((row) => ({
+      const { results } = await getPlayerScore
+        .bind(round_number, round_number, round_number, room_id)
+        .all<{ guess: string | null }>();
+
+      const scores = results.map((row) => ({
         ...row,
         guess: row.guess ? JSON.parse(row.guess) : null,
       }));
+      res.json({ status: "complete", scores });
     } catch (err) {
+      console.error("Error fetching round results: ", err);
       res.status(500).json({ error: "Internal server error" });
-      return;
     }
-    res.json({ status: "complete", scores: allPlayerScore });
   },
 );
 
@@ -251,9 +234,9 @@ router.get(
     }
 
     try {
-      const row = getPlayerTotal.get(room_id, publicId) as
-        | { total_score: number }
-        | undefined;
+      const row = await getPlayerTotal
+        .bind(room_id, publicId)
+        .first<{ total_score: number }>();
 
       if (!row) {
         res.status(404).json({ error: "Player not found in this room" });

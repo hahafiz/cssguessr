@@ -1,6 +1,5 @@
 import { Router, Request, Response } from "express";
-import db from "./../database.ts";
-import { parseRoomRow } from "./../database.ts";
+import db, { parseRoomRow } from "./../database.ts";
 import {
   Room,
   RoomsRow,
@@ -9,7 +8,6 @@ import {
   NAME_MAX_LENGTH,
   START_COUNTDOWN_MS,
 } from "@cssguessr/shared-types";
-import crypto from "crypto";
 import { generateRawColorSequence } from "../utils/colors.ts";
 import {
   getRoomId,
@@ -46,16 +44,17 @@ router.post("/", async (req: Request, res: Response): Promise<void> => {
   const playerID = crypto.randomUUID();
   const publicID = crypto.randomUUID();
 
-  let newRoomRow: RoomsRow | undefined;
+  let newRoomRow: RoomsRow | null;
 
   try {
-    db.exec("BEGIN"); // starts transaction
-    insertRoom.run(roomID, colorJsonStr, max_players); // insert newly created roomID to database
-    newRoomRow = getRoomId.get(roomID) as RoomsRow | undefined; // fetched the newly created room as raw data
-    insertPlayer.run(playerID, publicID, roomID, IS_HOST, "Player 1");
-    db.exec("COMMIT");
+    // batch() is a transaction: if one insert fails, both are rolled back
+    await db.batch([
+      insertRoom.bind(roomID, colorJsonStr, max_players),
+      insertPlayer.bind(playerID, publicID, roomID, IS_HOST, "Player 1"),
+    ]);
+    newRoomRow = await getRoomId.bind(roomID).first<RoomsRow>(); // fetched the newly created room as raw data
   } catch (err) {
-    db.exec("ROLLBACK");
+    console.error("Error creating room: ", err);
     res.status(500).json({ error: "Internal server error" });
     return;
   }
@@ -86,10 +85,12 @@ router.post("/:id", async (req: Request, res: Response): Promise<void> => {
     return;
   }
 
-  const isRoomExist = getRoomId.get(room_id) as RoomsRow | undefined;
+  const isRoomExist = await getRoomId.bind(room_id).first<RoomsRow>();
   const maxPlayers = isRoomExist?.max_players;
   const roomStatus = isRoomExist?.status;
-  const isCapacity = roomCapacity.get(room_id) as { count: number } | undefined;
+  const isCapacity = await roomCapacity
+    .bind(room_id)
+    .first<{ count: number }>();
 
   if (!isRoomExist) {
     res.status(404).json({ error: "Room ID is not found" });
@@ -115,7 +116,9 @@ router.post("/:id", async (req: Request, res: Response): Promise<void> => {
     }
 
     defaultName = `Player ${isCapacity.count + 1}`;
-    insertPlayer.run(playerID, publicID, room_id, IS_NOT_HOST, defaultName);
+    await insertPlayer
+      .bind(playerID, publicID, room_id, IS_NOT_HOST, defaultName)
+      .run();
   } catch (err) {
     res.status(500).json({ error: "Internal server error" });
     return;
@@ -148,12 +151,12 @@ router.post(
       return;
     }
 
-    let startedRoomRow: RoomsRow | undefined;
+    let startedRoomRow: RoomsRow | null;
 
     try {
-      const playerRoom = getPlayerWithRoom.get(id, player_id) as
-        | PlayerWithRoom
-        | undefined;
+      const playerRoom = await getPlayerWithRoom
+        .bind(id, player_id)
+        .first<PlayerWithRoom>();
 
       if (!playerRoom) {
         res.status(400).json({ error: "Player ID not exist" });
@@ -175,12 +178,11 @@ router.post(
         return;
       }
 
-      changeRoomStatus.run(
-        "active",
-        `+${START_COUNTDOWN_MS / 1000} seconds`,
-        id,
-      );
-      startedRoomRow = getRoomId.get(id) as RoomsRow | undefined;
+      await changeRoomStatus
+        .bind("active", `+${START_COUNTDOWN_MS / 1000} seconds`, id)
+        .run();
+
+      startedRoomRow = await getRoomId.bind(id).first<RoomsRow>();
     } catch (err) {
       res.status(500).json({ error: "Internal server error" });
       return;
@@ -208,7 +210,7 @@ router.get("/:id", async (req: Request, res: Response): Promise<void> => {
   let row;
 
   try {
-    row = getRoomId.get(id) as RoomsRow | undefined;
+    row = await getRoomId.bind(id).first<RoomsRow>();
     if (!row) {
       res.status(404).json({ error: "Game ID not found" });
       return;
@@ -236,11 +238,11 @@ router.get(
     let players;
 
     try {
-      if (!getRoomId.get(id)) {
+      if (!(await getRoomId.bind(id).first())) {
         res.status(404).json({ error: "Room not found" });
         return;
       }
-      players = getPlayerIsHost.all(id);
+      players = (await getPlayerIsHost.bind(id).all()).results;
     } catch (err) {
       res.status(500).json({ error: "Error" });
       return;
@@ -275,7 +277,9 @@ router.patch(
     }
 
     try {
-      const roomRow = getRoomId.get(id) as RoomsRow | undefined;
+      const roomRow = (await getRoomId.bind(id).first<RoomsRow>()) as
+        | RoomsRow
+        | undefined;
       if (!roomRow) {
         res.status(404).json({ error: "Room not found" });
         return;
@@ -287,8 +291,8 @@ router.patch(
         return;
       }
 
-      const result = renamePlayer.run(trimmed, id, player_id);
-      if (Number(result.changes) === 0) {
+      const result = await renamePlayer.bind(trimmed, id, player_id).run();
+      if (Number(result.meta.changes) === 0) {
         res.status(404).json({ error: "Player not found in this room" });
         return;
       }
