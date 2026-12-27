@@ -10,6 +10,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { getRelativeLuminance, rgbToHex } from "../../utils/colors";
 import { HexLabel } from "../HexLabel";
+import Logo from "../ui/Logo";
+import { UserRound } from "lucide-react";
 
 export default function PracticeMode() {
   const navigate = useNavigate();
@@ -30,11 +32,17 @@ export default function PracticeMode() {
   };
 
   return (
-    <div className="flex flex-col gap-4 justify-center items-center">
+    <div className="flex flex-col gap-4 justify-center items-center h-screen w-screen p-4">
+      <div className="flex items-center justify-between w-full">
+        <Logo />
+        <Button variant="primary" size="xs" aria-label="profile button">
+          <UserRound className="size-4" />
+        </Button>
+      </div>
       <ColorSwatch color={backgroundColor} textColor={textColor}>
         <HexLabel hex={rgbToHex(rgbGuess)} />
       </ColorSwatch>
-      <div className="flex flex-col gap-8 justify-center rounded-lg">
+      <div className="flex flex-col gap-8 justify-center rounded-lg w-full">
         <GuessInput
           values={rgbGuess}
           channels={RGB_CHANNELS}
